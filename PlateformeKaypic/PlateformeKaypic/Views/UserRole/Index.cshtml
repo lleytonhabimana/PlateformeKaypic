@@ -1,0 +1,83 @@
+﻿@using PlateformeKaypic.Controllers
+@using Microsoft.AspNetCore.Identity
+@model List<UserRoleViewModel>
+
+@{
+    ViewData["Title"] = "Gestion des rôles";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <!-- Title -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold text-primary">
+            <i class="bi bi-people-fill me-2"></i> Gestion des rôles utilisateurs
+        </h2>
+    </div>
+
+    <!-- Card -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table align-middle table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Utilisateur</th>
+                            <th>Email</th>
+                            <th>Rôles</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var user in Model)
+                        {
+                            <tr>
+                                <!-- User -->
+                                <td>
+                                    <div class="fw-semibold">
+                                        @user.FirstName @user.LastName
+                                    </div>
+                                </td>
+
+                                <!-- Email -->
+                                <td class="text-muted">
+                                    @user.Email
+                                </td>
+
+                                <!-- Roles -->
+                                <td>
+                                    @foreach (var role in user.Roles)
+                                    {
+                                        var badgeClass = role == "Admin"
+                                        ? "bg-danger"
+                                        : "bg-secondary";
+
+                                        <span class="badge @badgeClass me-1">
+                                            @role
+                                        </span>
+                                    }
+                                </td>
+
+                                <!-- Action -->
+                                <td class="text-end">
+                                    <a class="btn btn-sm btn-outline-primary"
+                                       asp-controller="UserRole"
+                                       asp-action="Manage"
+                                       asp-route-userId="@user.UserId">
+                                        <i class="bi bi-shield-lock me-1"></i>
+                                        Gérer
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>

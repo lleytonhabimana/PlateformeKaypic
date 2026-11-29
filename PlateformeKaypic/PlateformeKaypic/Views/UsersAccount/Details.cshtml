@@ -1,0 +1,145 @@
+﻿@{
+    ViewData["Title"] = "Compte | Kaypic";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css" rel="stylesheet" />
+
+<style>
+    body {
+        background: url('/images/kaypic-account-bg.jpg') no-repeat center center fixed;
+        background-size: cover;
+        height: 100vh;
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .account-wrapper {
+        margin-top: 6vh;
+        display: flex;
+        justify-content: center;
+    }
+
+    .account-card {
+        width: 480px;
+        padding: 40px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.22);
+        backdrop-filter: blur(14px);
+        box-shadow: 0 0 35px rgba(0, 0, 0, 0.35);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .account-card::before {
+            content: "";
+            background: url('/images/kaypic-account-inner.jpg') center/cover no-repeat;
+            opacity: 0.15;
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .account-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+    .kaypic-title {
+        font-size: 2rem;
+        font-weight: 700;
+        text-align: center;
+        color: #0d6efd;
+        margin-bottom: 25px;
+        text-shadow: 0 0 4px rgba(255,255,255,0.6);
+    }
+
+    .input, .file-input {
+        background: rgba(255, 255, 255, 0.78) !important;
+        border: none !important;
+        height: 45px;
+    }
+
+        .input:focus, .file-input:focus {
+            box-shadow: 0 0 8px rgba(13,110,253,0.4) !important;
+        }
+
+    .button.is-link {
+        height: 45px;
+        font-size: 1.05rem;
+        font-weight: 600;
+    }
+
+    .section-title {
+        margin-top: 25px;
+        font-weight: 600;
+        font-size: 1.2rem;
+        color: #333;
+    }
+</style>
+
+<section class="section">
+    <div class="container account-wrapper">
+
+        <div class="account-card">
+
+            <div class="kaypic-title">Mon Compte</div>
+
+            <div class="section-title">Photo de profil</div>
+            <form method="post" enctype="multipart/form-data" asp-controller="Account" asp-action="UploadProfilePicture">
+                <div class="field">
+                    <div class="control">
+                        <input class="file-input input" type="file" name="profilePicture" accept="image/*" />
+                    </div>
+                </div>
+                <div class="field is-grouped">
+                    <div class="control">
+                        <button type="submit" class="button is-link">Mettre à jour</button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="section-title">Modifier le nom d'utilisateur</div>
+            <form method="post" asp-controller="Account" asp-action="ChangeUsername">
+                <div class="field">
+                    <label class="label">Nouveau nom</label>
+                    <div class="control">
+                        <input type="text" name="newUsername" class="input" placeholder="Entrez un nouveau nom" required />
+                    </div>
+                </div>
+                <div class="field is-grouped">
+                    <div class="control">
+                        <button type="submit" class="button is-link">Mettre à jour</button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="section-title">Changer le mot de passe</div>
+            <form method="post" asp-controller="Account" asp-action="ChangePassword">
+                <div class="field">
+                    <label class="label">Mot de passe actuel</label>
+                    <div class="control">
+                        <input type="password" name="currentPassword" class="input" placeholder="••••••••" required />
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">Nouveau mot de passe</label>
+                    <div class="control">
+                        <input type="password" name="newPassword" class="input" placeholder="••••••••" required />
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="label">Confirmer le nouveau mot de passe</label>
+                    <div class="control">
+                        <input type="password" name="confirmPassword" class="input" placeholder="••••••••" required />
+                    </div>
+                </div>
+                <div class="field is-grouped">
+                    <div class="control">
+                        <button type="submit" class="button is-link">Changer le mot de passe</button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</section>

@@ -1,0 +1,201 @@
+﻿@{
+    ViewData["Title"] = "Calendrier & événements";
+}
+
+<div class="container kp-page-shell py-4">
+
+    <!-- En-tête page -->
+    <header class="kp-page-header mb-4">
+        <div>
+            <p class="kp-page-eyebrow">Planification d’équipe</p>
+            <h1 class="kp-page-title">Calendrier & événements</h1>
+            <p class="kp-page-subtitle">
+                Maquette d’interface pour visualiser les matchs, entraînements et autres activités
+                des équipes Kaypic. La prochaine phase liera cette page aux entités <strong>TTeamSeason</strong>.
+            </p>
+        </div>
+
+        <div class="kp-page-stats">
+            <span class="kp-stat-pill">
+                <span class="kp-stat-label">Vue</span>
+                <span class="kp-stat-value">Mensuelle (statique)</span>
+            </span>
+            <span class="kp-stat-pill">
+                <span class="kp-stat-label">Événements</span>
+                <span class="kp-stat-value">Matchs • Entraînements • Réunions</span>
+            </span>
+        </div>
+    </header>
+
+    <div class="row g-4">
+
+        <!-- Calendrier -->
+        <div class="col-lg-8">
+            <div class="kp-calendar-card card border-0 shadow-sm">
+                <div class="card-body">
+
+                    <div class="kp-calendar-toolbar d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <button class="btn btn-outline-secondary btn-sm me-1" type="button" disabled>◀</button>
+                            <button class="btn btn-outline-secondary btn-sm" type="button" disabled>▶</button>
+                        </div>
+                        <div class="text-center">
+                            <h5 class="mb-0">Mars 2025</h5>
+                            <small class="text-muted">Exemple de grille – données statiques</small>
+                        </div>
+                        <span class="kp-badge-pill kp-badge-date">Vue mensuelle</span>
+                    </div>
+
+                    <!-- Légende -->
+                    <div class="mb-3 kp-calendar-legend">
+                        <span class="badge bg-success me-1">Match</span>
+                        <span class="badge bg-info me-1">Entraînement</span>
+                        <span class="badge bg-warning text-dark me-1">Réunion</span>
+                    </div>
+
+                    <!-- Calendrier -->
+                    <div class="kp-calendar-grid-wrapper">
+                        <table class="table table-bordered text-center align-middle mb-0 kp-calendar-grid">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Lun</th>
+                                    <th>Mar</th>
+                                    <th>Mer</th>
+                                    <th>Jeu</th>
+                                    <th>Ven</th>
+                                    <th>Sam</th>
+                                    <th>Dim</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td></td>
+                                    <td>1</td>
+                                    <td>2</td>
+                                    <td>3</td>
+                                    <td>
+                                        <span class="kp-day-number">4</span>
+                                        <div><span class="badge bg-success mt-1">Match U13</span></div>
+                                    </td>
+                                    <td>5</td>
+                                    <td>6</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="kp-day-number">7</span>
+                                        <div><span class="badge bg-info mt-1">Entraînement</span></div>
+                                    </td>
+                                    <td>8</td>
+                                    <td>9</td>
+                                    <td>10</td>
+                                    <td>11</td>
+                                    <td>
+                                        <span class="kp-day-number">12</span>
+                                        <div><span class="badge bg-warning text-dark mt-1">Réunion parents</span></div>
+                                    </td>
+                                    <td>13</td>
+                                </tr>
+                                <tr>
+                                    <td>14</td>
+                                    <td>15</td>
+                                    <td>16</td>
+                                    <td>
+                                        <span class="kp-day-number">17</span>
+                                        <div><span class="badge bg-info mt-1">Entraînement</span></div>
+                                    </td>
+                                    <td>18</td>
+                                    <td>19</td>
+                                    <td>20</td>
+                                </tr>
+                                <tr>
+                                    <td>21</td>
+                                    <td>22</td>
+                                    <td>23</td>
+                                    <td>24</td>
+                                    <td>
+                                        <span class="kp-day-number">25</span>
+                                        <div><span class="badge bg-success mt-1">Match U15</span></div>
+                                    </td>
+                                    <td>26</td>
+                                    <td>27</td>
+                                </tr>
+                                <tr>
+                                    <td>28</td>
+                                    <td>29</td>
+                                    <td>30</td>
+                                    <td>31</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <small class="text-muted d-block mt-3">
+                        Cette grille sert uniquement de maquette. Prochaine étape : l’alimenter
+                        avec les événements issus de la base de données.
+                    </small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Événements à venir -->
+        <div class="col-lg-4">
+            <div class="kp-events-card card border-0 shadow-sm mb-3">
+                <div class="card-header kp-events-header">
+                    <strong>Événements à venir (exemple)</strong>
+                </div>
+                <div class="list-group list-group-flush">
+
+                    <div class="list-group-item kp-event-item">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <div class="fw-bold">Match U13 vs Rivaux FC</div>
+                                <small class="text-muted">Samedi 4 mars • 14h00</small><br />
+                                <small class="text-muted">Terrain synthétique – TeamSeason: U13-Hiver-2025</small>
+                            </div>
+                            <span class="badge bg-success align-self-start">Match</span>
+                        </div>
+                    </div>
+
+                    <div class="list-group-item kp-event-item">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <div class="fw-bold">Entraînement technique</div>
+                                <small class="text-muted">Lundi 7 mars • 18h30</small><br />
+                                <small class="text-muted">Gymnase – U13/U15</small>
+                            </div>
+                            <span class="badge bg-info align-self-start">Entraînement</span>
+                        </div>
+                    </div>
+
+                    <div class="list-group-item kp-event-item">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <div class="fw-bold">Réunion parents / entraîneurs</div>
+                                <small class="text-muted">Samedi 12 mars • 10h00</small><br />
+                                <small class="text-muted">Salle polyvalente</small>
+                            </div>
+                            <span class="badge bg-warning text-dark align-self-start">Réunion</span>
+                        </div>
+                    </div>
+
+                    <div class="list-group-item kp-event-item">
+                        <div class="fw-bold">Autres événements…</div>
+                        <small class="text-muted">
+                            Cette section affichera plus tard la liste dynamique d'événements
+                            issus de la base de données.
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-info kp-note-card">
+                <strong>Note :</strong> cette page est une maquette UI
+                pour préparer l’intégration des entités <em>TTeamSeason</em> et des futurs
+                événements (matchs, entraînements, etc.).
+            </div>
+        </div>
+    </div>
+</div>

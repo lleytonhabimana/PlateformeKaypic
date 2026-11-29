@@ -1,0 +1,86 @@
+﻿@{
+    ViewData["Title"] = "Connexion";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css" rel="stylesheet" />
+
+<style>
+/* Match Identity inputs */
+input[type="text"], input[type="password"] {
+    background: rgba(255,255,255,0.78);
+    border: none;
+    height: 45px;
+    font-size: 1rem;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+input[type="text"]:focus, input[type="password"]:focus {
+    box-shadow: 0 0 8px rgba(13,110,253,0.4);
+}
+
+button[type="submit"] {
+    height: 45px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    width: 100%;
+    border-radius: 5px;
+    background-color: #0d6efd;
+    color: white;
+}
+
+
+</style>
+
+<section class="section">
+    <div class="container login-wrapper">
+
+        <div class="login-card">
+
+            <div class="kaypic-title">
+                Kaypic Communication
+            </div>
+
+            @if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+            {
+                <div class="notification is-danger">@ViewBag.ErrorMessage</div>
+            }
+
+            <form method="post">
+
+                <div class="field">
+                    <label class="label">Nom d'utilisateur</label>
+                    <div class="control has-icons-left">
+                        <input type="text" name="username" class="input"
+                               placeholder="Entrez votre nom" required />
+                        <span class="icon is-small is-left">
+                            <i class="fas fa-user"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="label">Mot de passe</label>
+                    <div class="control has-icons-left">
+                        <input type="password" name="password" class="input"
+                               placeholder="••••••••" required />
+                        <span class="icon is-small is-left">
+                            <i class="fas fa-lock"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="field is-grouped is-grouped-centered mt-4">
+                    <div class="control">
+                        <button type="submit" class="button is-link">Se connecter</button>
+                    </div>
+                    <div class="control">
+                        <a asp-controller="Home" asp-action="Index" class="button is-light">Annuler</a>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+</section>

@@ -1,0 +1,64 @@
+﻿@model PlateformeKaypic.Models.TPlayer
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>TPlayer</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="PlayerId" />
+            <div class="form-group">
+                <label asp-for="PlayerFName" class="control-label"></label>
+                <input asp-for="PlayerFName" class="form-control" />
+                <span asp-validation-for="PlayerFName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PlayerLName" class="control-label"></label>
+                <input asp-for="PlayerLName" class="form-control" />
+                <span asp-validation-for="PlayerLName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PlayerEmail" class="control-label"></label>
+                <input asp-for="PlayerEmail" class="form-control" />
+                <span asp-validation-for="PlayerEmail" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PlayerGuardianFName" class="control-label"></label>
+                <input asp-for="PlayerGuardianFName" class="form-control" />
+                <span asp-validation-for="PlayerGuardianFName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PlayerGuardianLName" class="control-label"></label>
+                <input asp-for="PlayerGuardianLName" class="form-control" />
+                <span asp-validation-for="PlayerGuardianLName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PlayerGuardianEmail" class="control-label"></label>
+                <input asp-for="PlayerGuardianEmail" class="form-control" />
+                <span asp-validation-for="PlayerGuardianEmail" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CreatedAt" class="control-label"></label>
+                <input asp-for="CreatedAt" class="form-control" />
+                <span asp-validation-for="CreatedAt" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

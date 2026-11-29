@@ -1,0 +1,124 @@
+﻿@{
+    ViewData["Title"] = "Tableau de bord";
+    var userName = ViewBag.UserName as string ?? "Utilisateur";
+}
+
+<div class="container py-4 kp-home-wrapper">
+
+    <!-- HERO FUTURISTE -->
+    <section class="kp-hero card border-0 shadow-lg mb-5">
+        <div class="kp-hero-glow"></div>
+
+        <div class="kp-hero-content">
+            <p class="kp-hero-eyebrow">PlateformeKaypic • Web 3</p>
+
+            <h1 class="kp-hero-title">
+                Bienvenue sur <span>Kaypic</span>
+            </h1>
+
+            <p class="kp-hero-subtitle">
+                Centralise les messages, annonces et événements de ton organisation
+                dans une interface moderne et réactive.
+            </p>
+
+            <div class="kp-hero-user-pill">
+                <span class="kp-dot"></span>
+                Connecté en tant que <span class="kp-hero-username">@userName</span>
+            </div>
+
+            <div class="kp-hero-metrics">
+                <div class="kp-metric">
+                    <span class="kp-metric-label">Messages</span>
+                    <span class="kp-metric-value">Temps réel</span>
+                </div>
+                <div class="kp-metric">
+                    <span class="kp-metric-label">Annonces</span>
+                    <span class="kp-metric-value">Officielles</span>
+                </div>
+                <div class="kp-metric">
+                    <span class="kp-metric-label">Événements</span>
+                    <span class="kp-metric-value">Calendrier d’équipe</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="kp-hero-orbit">
+            <div class="kp-orbit-circle kp-orbit-circle-lg"></div>
+            <div class="kp-orbit-circle kp-orbit-circle-md"></div>
+            <div class="kp-orbit-circle kp-orbit-circle-sm"></div>
+        </div>
+    </section>
+
+    <!-- 3 MODULES PRINCIPAUX -->
+    <section class="kp-modules">
+        <div class="row g-4">
+
+            <!-- Chat -->
+            <div class="col-12 col-md-4">
+                <div class="kp-module-card">
+                    <div class="kp-module-icon kp-module-icon-chat">
+                        💬
+                    </div>
+                    <h2 class="kp-module-title">Chat en temps réel</h2>
+                    <p class="kp-module-text">
+                        Discute en direct avec les entraîneurs, parents et joueurs.
+                        Suis les conversations de ton équipe en temps réel.
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="kp-module-tag">SignalR (prochaine phase)</span>
+                        <a asp-controller="Home"
+                           asp-action="Chat"
+                           class="btn kp-btn-primary">
+                            Accéder au chat
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Annonces -->
+            <div class="col-12 col-md-4">
+                <div class="kp-module-card">
+                    <div class="kp-module-icon kp-module-icon-news">
+                        📢
+                    </div>
+                    <h2 class="kp-module-title">Annonces &amp; nouvelles</h2>
+                    <p class="kp-module-text">
+                        Consulte les annonces officielles du club : matchs,
+                        tournois, réunions parents-coach et informations importantes.
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="kp-module-tag">Données depuis l’API</span>
+                        <a asp-controller="News"
+                           asp-action="Index"
+                           class="btn kp-btn-secondary">
+                            Voir les annonces
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calendrier -->
+            <div class="col-12 col-md-4">
+                <div class="kp-module-card">
+                    <div class="kp-module-icon kp-module-icon-calendar">
+                        📅
+                    </div>
+                    <h2 class="kp-module-title">Calendrier &amp; équipes</h2>
+                    <p class="kp-module-text">
+                        Visualise les saisons, équipes et événements à venir.
+                        Cette zone sera liée aux entités <strong>TTeamSeason</strong>.
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="kp-module-tag">Maquette → futur dynamique</span>
+                        <a asp-controller="Events"
+                           asp-action="Index"
+                           class="btn kp-btn-outline">
+                            Voir le calendrier
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</div>

@@ -1,0 +1,71 @@
+﻿@model IEnumerable<PlateformeKaypic.Models.TPlayer>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.PlayerFName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PlayerLName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PlayerEmail)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PlayerGuardianFName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PlayerGuardianLName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PlayerGuardianEmail)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CreatedAt)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.PlayerFName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PlayerLName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PlayerEmail)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PlayerGuardianFName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PlayerGuardianLName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PlayerGuardianEmail)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreatedAt)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.PlayerId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.PlayerId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.PlayerId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

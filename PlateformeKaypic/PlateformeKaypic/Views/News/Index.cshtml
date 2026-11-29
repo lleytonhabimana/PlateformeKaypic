@@ -1,0 +1,177 @@
+﻿@model IEnumerable<PlateformeKaypic.Models.TNews>
+
+@{
+    ViewData["Title"] = "Annonces officielles";
+}
+
+<div class="container kp-page-shell py-4">
+
+    <!-- En-tête page -->
+    <header class="kp-page-header mb-4">
+        <div>
+            <p class="kp-page-eyebrow">Centre de communication</p>
+            <h1 class="kp-page-title">Annonces officielles</h1>
+            <p class="kp-page-subtitle">
+                Retrouvez ici les annonces importantes publiées pour les équipes Kaypic :
+                matchs, tournois, réunions, informations de dernière minute.
+            </p>
+        </div>
+        <div class="kp-page-stats">
+            <span class="kp-stat-pill">
+                <span class="kp-stat-label">Source</span>
+                <span class="kp-stat-value">API TNews</span>
+            </span>
+            <span class="kp-stat-pill">
+                <span class="kp-stat-label">Filtrage</span>
+                <span class="kp-stat-value">Mot-clé / dates / équipe</span>
+            </span>
+        </div>
+    </header>
+
+    <!-- Filtres -->
+    <section class="kp-filters-card card mb-4 border-0 shadow-sm">
+        <div class="card-body">
+            <form method="get" asp-action="Index" asp-controller="News">
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-md-4">
+                        <label class="form-label">Mot-clé</label>
+                        <input class="form-control kp-input"
+                               type="text"
+                               name="searchTerm"
+                               value="@Context.Request.Query["searchTerm"]"
+                               placeholder="Titre, contenu, auteur..." />
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Date après</label>
+                        <input class="form-control kp-input"
+                               type="date"
+                               name="fromDate"
+                               value="@Context.Request.Query["fromDate"]" />
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Date avant</label>
+                        <input class="form-control kp-input"
+                               type="date"
+                               name="toDate"
+                               value="@Context.Request.Query["toDate"]" />
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="form-label">Équipe</label>
+                        <input class="form-control kp-input"
+                               type="text"
+                               name="team"
+                               value="@Context.Request.Query["team"]"
+                               placeholder="Nom / code équipe" />
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-3">
+                    <button type="submit" class="btn kp-btn-primary">
+                        Rechercher
+                    </button>
+                    <a asp-action="Index" asp-controller="News" class="btn kp-btn-outline">
+                        Réinitialiser
+                    </a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Liste d'annonces -->
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-warning kp-empty-state">
+            <div class="kp-empty-dot"></div>
+            <div>
+                <div class="fw-semibold">Aucune annonce trouvée</div>
+                <small class="text-muted">
+                    Modifiez vos filtres (dates, équipe, mot-clé) pour élargir la recherche.
+                </small>
+            </div>
+        </div>
+    }
+    else
+    {
+        <section class="kp-news-list">
+            @foreach (var item in Model)
+            {
+                <article class="kp-news-card mb-3">
+                    <div class="kp-news-accent"></div>
+
+                    <div class="kp-news-main">
+                        <header class="kp-news-header">
+                            <div>
+                                <h2 class="kp-news-title">@item.NewsTitle</h2>
+
+                                <div class="kp-news-meta">
+                                    <span class="kp-badge-pill kp-badge-status">
+                                        Statut : @item.NewsStatus
+                                    </span>
+
+                                    <span class="kp-badge-pill">
+                                        Équipe :
+                                        @if (item.TeamSeason != null)
+                                        {
+                                            @($"{item.TeamSeason.TsName} ({item.TeamSeason.TsChatKey})")
+                                        }
+                                        else
+                                        {
+                                            @("Non reliée")
+                                        }
+                                    </span>
+
+                                    <span class="kp-badge-pill">
+                                        Auteur :
+                                        @if (item.Author != null)
+                                        {
+                                            @($"{item.Author.MpCategory}")
+                                        }
+                                        else
+                                        {
+                                            @("Inconnu")
+                                        }
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="kp-news-dates text-end">
+                                <span class="kp-badge-pill kp-badge-date">
+                                    Publiée le @item.NewsDatePosted.ToString("dd/MM/yyyy")
+                                </span>
+
+                                @if (item.NewsDateStart != null || item.NewsDateEnd != null)
+                                {
+                                    <small class="text-muted d-block mt-1">
+                                        Période :
+                                        @item.NewsDateStart?.ToString("dd/MM/yyyy")
+                                        -
+                                        @item.NewsDateEnd?.ToString("dd/MM/yyyy")
+                                    </small>
+                                }
+                            </div>
+                        </header>
+
+                        <p class="kp-news-body">
+                            @item.NewsBody
+                        </p>
+
+                        <footer class="kp-news-footer">
+                            <span class="kp-news-media">
+                                Média :
+                                <strong>@item.NewsMediaCategory</strong>
+                                @if (!string.IsNullOrWhiteSpace(item.NewsMediaUrl))
+                                {
+                                    @: • <a href="@item.NewsMediaUrl" target="_blank">Voir le média</a>
+                                }
+                            </span>
+                        </footer>
+                    </div>
+                </article>
+            }
+        </section>
+    }
+</div>

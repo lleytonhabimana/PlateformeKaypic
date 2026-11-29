@@ -1,0 +1,728 @@
+/* ============================
+   Thème Kaypic futuriste (Accueil)
+   ============================ */
+
+.kp-home-wrapper {
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+}
+
+/* ---------- HERO ---------- */
+
+.kp-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background: radial-gradient(circle at 0% 0%, #1d4ed8, #0f172a 55%, #020617 100%);
+    color: #f9fafb;
+    padding: 2.75rem 2.75rem 2.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 1.5rem;
+}
+
+@media (max-width: 992px) {
+    .kp-hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 2.25rem 1.75rem 2.25rem;
+    }
+}
+
+.kp-hero-glow {
+    position: absolute;
+    inset: -40%;
+    background:
+        radial-gradient(circle at 20% 0%, rgba(59, 130, 246, 0.6), transparent 55%),
+        radial-gradient(circle at 80% 0%, rgba(236, 72, 153, 0.45), transparent 55%);
+    opacity: 0.9;
+    filter: blur(10px);
+    pointer-events: none;
+}
+
+.kp-hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.kp-hero-eyebrow {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: rgba(226, 232, 240, 0.8);
+    margin-bottom: 0.75rem;
+}
+
+.kp-hero-title {
+    font-size: clamp(2.2rem, 3vw, 2.7rem);
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.75rem;
+}
+
+.kp-hero-title span {
+    background: linear-gradient(120deg, #38bdf8, #a855f7, #e11d48);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.kp-hero-subtitle {
+    max-width: 30rem;
+    color: rgba(226, 232, 240, 0.85);
+    font-size: 0.98rem;
+    margin-bottom: 1.5rem;
+}
+
+.kp-hero-user-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    backdrop-filter: blur(10px);
+    font-size: 0.85rem;
+    color: #9ca3af;
+    margin-bottom: 1.5rem;
+}
+
+.kp-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.45rem;
+    background: radial-gradient(circle, #22c55e, #15803d);
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+}
+
+.kp-hero-username {
+    color: #e5e7eb;
+    font-weight: 600;
+    margin-left: 0.25rem;
+}
+
+/* Metrics */
+.kp-hero-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+}
+
+.kp-metric {
+    min-width: 140px;
+    padding: 0.6rem 0.9rem;
+    border-radius: 0.75rem;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    backdrop-filter: blur(12px);
+}
+
+.kp-metric-label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(148, 163, 184, 0.9);
+}
+
+.kp-metric-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #e5e7eb;
+}
+
+/* Orbits décoratives */
+.kp-hero-orbit {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.kp-orbit-circle {
+    position: absolute;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.4);
+}
+
+.kp-orbit-circle-lg {
+    width: 240px;
+    height: 240px;
+    border-color: rgba(56, 189, 248, 0.5);
+    animation: kp-orbit-spin 24s linear infinite;
+}
+
+.kp-orbit-circle-md {
+    width: 170px;
+    height: 170px;
+    border-color: rgba(244, 114, 182, 0.6);
+    animation: kp-orbit-spin 18s linear infinite reverse;
+}
+
+.kp-orbit-circle-sm {
+    width: 110px;
+    height: 110px;
+    border-color: rgba(129, 140, 248, 0.7);
+    animation: kp-orbit-pulse 3.5s ease-in-out infinite;
+}
+
+@keyframes kp-orbit-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes kp-orbit-pulse {
+    0%, 100% {
+        transform: scale(0.96);
+        box-shadow: 0 0 18px rgba(56, 189, 248, 0.7);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 32px rgba(56, 189, 248, 1);
+    }
+}
+
+/* ---------- MODULES (3 cartes) ---------- */
+
+.kp-modules {
+    margin-top: 1.5rem;
+}
+
+.kp-module-card {
+    position: relative;
+    height: 100%;
+    border-radius: 1.25rem;
+    padding: 1.6rem 1.5rem 1.4rem;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.88));
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    box-shadow:
+        0 18px 40px rgba(15, 23, 42, 0.7),
+        0 0 0 1px rgba(30, 64, 175, 0.6);
+    color: #f9fafb;
+    overflow: hidden;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.kp-module-card::before {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    background:
+        radial-gradient(circle at 0% 0%, rgba(59,130,246,0.25), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(236,72,153,0.25), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+}
+
+.kp-module-card:hover {
+    transform: translateY(-4px) translateZ(0);
+    border-color: rgba(129, 140, 248, 0.9);
+    box-shadow:
+        0 24px 55px rgba(15, 23, 42, 0.9),
+        0 0 0 1px rgba(56, 189, 248, 0.7);
+}
+
+.kp-module-card:hover::before {
+    opacity: 1;
+}
+
+.kp-module-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    margin-bottom: 0.9rem;
+    background: rgba(56, 189, 248, 0.18);
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.7);
+}
+
+.kp-module-icon-chat {
+    background: radial-gradient(circle at 30% 0%, #22c55e, #0f766e);
+}
+
+.kp-module-icon-news {
+    background: radial-gradient(circle at 30% 0%, #f97316, #c026d3);
+}
+
+.kp-module-icon-calendar {
+    background: radial-gradient(circle at 30% 0%, #38bdf8, #4f46e5);
+}
+
+.kp-module-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+}
+
+.kp-module-text {
+    font-size: 0.92rem;
+    color: #e5e7ebcc;
+    margin-bottom: 1.15rem;
+}
+
+.kp-module-tag {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.55);
+    color: rgba(209, 213, 219, 0.9);
+    background: rgba(15, 23, 42, 0.9);
+}
+
+/* ---------- Boutons custom ---------- */
+
+.kp-btn-primary,
+.kp-btn-secondary,
+.kp-btn-outline {
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 0.5rem 1.2rem;
+    border-width: 1px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.kp-btn-primary {
+    background: linear-gradient(120deg, #38bdf8, #4f46e5);
+    border-color: transparent;
+    color: #f9fafb;
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.7);
+}
+
+.kp-btn-primary:hover {
+    background: linear-gradient(120deg, #0ea5e9, #6366f1);
+    color: #ffffff;
+}
+
+.kp-btn-secondary {
+    background: rgba(15, 23, 42, 0.9);
+    border-color: rgba(129, 140, 248, 0.9);
+    color: #e5e7eb;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.9);
+}
+
+.kp-btn-secondary:hover {
+    background: linear-gradient(120deg, #4f46e5, #a855f7);
+    border-color: transparent;
+    color: #ffffff;
+}
+
+.kp-btn-outline {
+    background: transparent;
+    border-color: rgba(148, 163, 184, 0.8);
+    color: #e5e7eb;
+}
+
+.kp-btn-outline:hover {
+    background: rgba(15, 23, 42, 0.9);
+    border-color: rgba(56, 189, 248, 0.9);
+}
+/* ============================
+   Pages Annonces & Calendrier
+   ============================ */
+
+.kp-page-shell {
+    max-width: 1140px;
+}
+
+/* En-tête générique de page */
+
+.kp-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    align-items: flex-start;
+}
+
+.kp-page-eyebrow {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: #6b7280;
+    margin-bottom: 0.4rem;
+}
+
+.kp-page-title {
+    font-size: clamp(1.8rem, 2.4vw, 2.2rem);
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+}
+
+.kp-page-subtitle {
+    font-size: 0.95rem;
+    color: #6b7280;
+    max-width: 40rem;
+}
+
+.kp-page-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.kp-stat-pill {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0.45rem 0.8rem;
+    border-radius: 0.9rem;
+    border: 1px solid rgba(148, 163, 184, 0.7);
+    background: linear-gradient(135deg, #0f172a, #020617);
+    color: #e5e7eb;
+    min-width: 160px;
+}
+
+.kp-stat-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #9ca3af;
+}
+
+.kp-stat-value {
+    font-size: 0.82rem;
+}
+
+/* Inputs & filtres */
+
+.kp-filters-card {
+    border-radius: 1rem;
+}
+
+.kp-input {
+    background-color: #f9fafb;
+    border-radius: 0.6rem;
+}
+
+/* État vide */
+
+.kp-empty-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    border-radius: 0.9rem;
+}
+
+.kp-empty-dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 999px;
+    background: radial-gradient(circle, #f97316, #b45309);
+}
+
+/* Cartes d'annonces */
+
+.kp-news-list {
+    position: relative;
+}
+
+.kp-news-card {
+    position: relative;
+    display: flex;
+    border-radius: 1.2rem;
+    background: radial-gradient(circle at 0% 0%, #eff6ff, #f9fafb 45%, #ffffff 100%);
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+
+.kp-news-accent {
+    width: 6px;
+    background: linear-gradient(180deg, #0ea5e9, #6366f1, #ec4899);
+}
+
+.kp-news-main {
+    flex: 1;
+    padding: 1.1rem 1.25rem 1.05rem;
+}
+
+.kp-news-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.kp-news-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.kp-news-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.kp-news-dates {
+    min-width: 170px;
+}
+
+.kp-news-body {
+    font-size: 0.95rem;
+    color: #4b5563;
+    margin-bottom: 0.65rem;
+}
+
+.kp-news-footer {
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+.kp-news-media a {
+    text-decoration: underline;
+}
+
+/* Petites badges réutilisables */
+
+.kp-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid rgba(148, 163, 184, 0.75);
+    background-color: rgba(249, 250, 251, 0.9);
+    color: #4b5563;
+}
+
+.kp-badge-status {
+    background: rgba(22, 163, 74, 0.06);
+    border-color: rgba(22, 163, 74, 0.35);
+    color: #15803d;
+}
+
+.kp-badge-date {
+    background: rgba(37, 99, 235, 0.06);
+    border-color: rgba(37, 99, 235, 0.35);
+    color: #1d4ed8;
+}
+
+/* Calendrier & événements */
+
+.kp-calendar-card {
+    border-radius: 1.2rem;
+}
+
+.kp-calendar-toolbar h5 {
+    font-weight: 600;
+}
+
+.kp-calendar-grid-wrapper {
+    border-radius: 0.9rem;
+    overflow: hidden;
+}
+
+.kp-calendar-grid thead th {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+.kp-calendar-grid tbody td {
+    height: 82px;
+    vertical-align: top;
+    font-size: 0.85rem;
+    position: relative;
+}
+
+.kp-day-number {
+    display: inline-block;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+/* Carte d'événements à droite */
+
+.kp-events-card {
+    border-radius: 1.2rem;
+}
+
+.kp-events-header {
+    border-bottom: none;
+    background: linear-gradient(135deg, #0f172a, #1d4ed8);
+    color: #f9fafb;
+    border-radius: 1.2rem 1.2rem 0 0;
+}
+
+.kp-event-item {
+    font-size: 0.9rem;
+}
+
+.kp-note-card {
+    border-radius: 1rem;
+    border-style: dashed;
+}
+
+/* === Page Chat Kaypic futuriste === */
+
+.page-chat {
+    min-height: calc(100vh - 70px);
+    padding: 2.5rem 1.5rem;
+    background:
+        radial-gradient(circle at top left, #1d4ed8 0, #020617 45%, #020617 60%, #000 100%);
+}
+
+.chat-shell {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.chat-panel {
+    display: flex;
+    min-height: 60vh;
+    background: rgba(15, 23, 42, 0.96);
+    border-radius: 1.2rem;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.7);
+}
+
+/* Sidebar (salons) */
+.chat-sidebar {
+    width: 260px;
+    border-right: 1px solid rgba(148, 163, 184, 0.35);
+    background: radial-gradient(circle at top, #020617 0, #020617 45%, #020617 100%);
+    color: #e5e7eb;
+    padding: 1rem 1.25rem;
+}
+
+/* Zone principale */
+.chat-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #e5e7eb;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 1.5rem;
+    overflow-y: auto;
+    background: radial-gradient(ellipse at top, #020617 0, #020617 55%, #020617 100%);
+}
+
+/* Input bar */
+.chat-input {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.35);
+    display: flex;
+    gap: 0.75rem;
+    background: rgba(15, 23, 42, 0.96);
+}
+
+.chat-input .form-control {
+    background: rgba(15, 23, 42, 0.85);
+    border-color: rgba(148, 163, 184, 0.55);
+    color: #e5e7eb;
+}
+
+.chat-input .form-control::placeholder {
+    color: #6b7280;
+}
+
+.chat-input .btn-primary {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    border: none;
+    box-shadow: 0 0 12px rgba(59, 130, 246, 0.7);
+}
+
+.chat-input .btn-primary:hover {
+    filter: brightness(1.05);
+    box-shadow: 0 0 18px rgba(129, 140, 248, 0.9);
+}
+
+/* Salons / user pills */
+.chat-user-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.75rem;
+    margin-bottom: 0.35rem;
+    background: rgba(15, 23, 42, 0.75);
+    cursor: pointer;
+    transition: background 0.18s, transform 0.18s;
+}
+
+.chat-user-pill.active,
+.chat-user-pill:hover {
+    background: rgba(37, 99, 235, 0.9);
+    transform: translateY(-1px);
+}
+
+.chat-user-pill span {
+    font-size: 0.9rem;
+}
+
+/* Bulles de messages */
+.chat-message-row {
+    margin-bottom: 0.75rem;
+    display: flex;
+}
+
+.chat-message-row.me {
+    justify-content: flex-end;
+}
+
+.chat-bubble {
+    padding: 0.55rem 0.75rem;
+    border-radius: 1rem 1rem 1rem 0.25rem;
+    font-size: 0.9rem;
+    max-width: 70%;
+    background: rgba(15, 23, 42, 0.85);
+    color: #e5e7eb;
+    word-wrap: break-word;
+}
+
+.chat-message-row.me .chat-bubble {
+    border-radius: 1rem 1rem 0.25rem 1rem;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff;
+    box-shadow: 0 0 14px rgba(59, 130, 246, 0.8);
+}
+
+/* Messages système */
+.chat-system {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #9ca3af;
+    margin: 0.5rem 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .chat-panel {
+        flex-direction: column;
+    }
+
+    .chat-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+        overflow-x: auto;
+    }
+}

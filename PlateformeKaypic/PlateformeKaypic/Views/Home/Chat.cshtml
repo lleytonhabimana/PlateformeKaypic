@@ -1,0 +1,326 @@
+﻿@model IEnumerable<PlateformeKaypic.Models.TMessagingChatPersonaMessage>
+
+@{
+    ViewData["Title"] = "Chat Kaypic";
+    // Nom d'utilisateur depuis la session
+    var username = ViewBag.UserName as string ?? "Invité";
+
+    // TeamSeason par défaut (TsId = 5)
+    var defaultTeamSeasonId = 5;
+    var generalGroup = $"TS-{defaultTeamSeasonId}-GENERAL";
+    var parentsGroup = $"TS-{defaultTeamSeasonId}-PARENTS";
+}
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+
+<div class="page-chat">
+	<a class="nav-link"
+	   asp-controller="WebRTC"
+	   asp-action="WebRTC">
+		Chat Video
+	</a>
+    <div class="chat-shell">
+        <div class="chat-panel">
+            
+            <!-- Sidebar / salons -->
+            <aside class="chat-sidebar">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div>
+                        <div class="small text-uppercase text-secondary">Connecté</div>
+                        <div class="fw-semibold">@username</div>
+                    </div>
+                    <span class="badge bg-primary bg-opacity-75">En ligne</span>
+                </div>
+
+                <div class="mb-2 small text-uppercase text-secondary">Salons</div>
+
+                <div id="chatRooms">
+                    <div class="chat-user-pill active"
+                         data-group="@generalGroup">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span>Général – U16 2025</span>
+                            <span class="badge bg-success bg-opacity-75">Live</span>
+                        </div>
+                        <div class="small text-secondary">Messages pour toute l’équipe.</div>
+                    </div>
+
+                    <div class="chat-user-pill mt-2"
+                         data-group="@parentsGroup">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span>Parents – U16 2025</span>
+                            <span class="badge bg-secondary bg-opacity-75">Privé</span>
+                        </div>
+                        <div class="small text-secondary">Canal dédié aux parents / coach.</div>
+                    </div>
+
+                    <div class="small text-secondary mt-3">
+                        (Plus tard : salons dynamiques par équipe et rôle,
+                        alimentés par la base de données.)
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Zone principale du chat -->
+            <section class="chat-main">
+                <header class="chat-header">
+                    <div>
+                        <div class="small text-uppercase text-secondary">Salon actif</div>
+                        <div id="activeRoomName" class="fw-semibold">Général – U16 2025</div>
+                    </div>
+                    <div class="small text-secondary text-end">
+                        Les messages sont diffusés aux membres du salon.
+                    </div>
+                </header>
+
+                <div id="messagesWindow" class="chat-messages">
+                    <div class="chat-system">Bienvenue dans le chat Kaypic 👋</div>
+
+                    @* Historique préchargé depuis la BD *@
+                    @if (Model != null)
+                    {
+                        foreach (var msg in Model)
+                        {
+                            <div class="chat-message-row">
+                                <div class="chat-bubble">
+                                    [@msg.CreatedAt.ToString("HH:mm")] @msg.McpmMessage
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+
+                <div class="chat-input">
+                    <input id="messageInput"
+                           class="form-control"
+                           autocomplete="off"
+                           placeholder="Écrire un message et appuyer sur Entrée..." />
+
+                    <button id="sendButton" class="btn btn-primary ms-2">
+                        Envoyer
+                    </button>
+
+                    <!-- Bouton d’upload type “ChatGPT” -->
+                    <label for="mediaInput" class="btn btn-outline-secondary ms-2 mb-0">
+                        📎 Fichier
+                    </label>
+                    <input id="mediaInput" type="file" hidden />
+                </div>
+            </section>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    // Nom d'utilisateur courant (vient de la session)
+    const userName = "@username";
+
+    // Groupes SignalR correspondant aux salons
+    const generalGroup = "@generalGroup";
+    const parentsGroup = "@parentsGroup";
+
+    // Groupe courant (salon sélectionné)
+    let currentGroup = generalGroup;
+
+    const messagesWindow = document.getElementById("messagesWindow");
+    const messageInput = document.getElementById("messageInput");
+    const sendButton = document.getElementById("sendButton");
+    const activeRoomName = document.getElementById("activeRoomName");
+    const mediaInput = document.getElementById("mediaInput");
+
+    // Connexion au hub SignalR (LearningHub)
+    const connection = new signalR.HubConnectionBuilder()
+        .withUrl("/learningHub")
+        .withAutomaticReconnect()
+        .build();
+
+    function addMessage(text, mine = false) {
+        const row = document.createElement("div");
+        row.classList.add("chat-message-row");
+        if (mine) {
+            row.classList.add("me");
+        }
+
+        const bubble = document.createElement("div");
+        bubble.classList.add("chat-bubble");
+        bubble.textContent = text;
+
+        row.appendChild(bubble);
+        messagesWindow.appendChild(row);
+        messagesWindow.scrollTop = messagesWindow.scrollHeight;
+    }
+
+    function addSystemMessage(text) {
+        const info = document.createElement("div");
+        info.classList.add("chat-system");
+        info.textContent = text;
+        messagesWindow.appendChild(info);
+        messagesWindow.scrollTop = messagesWindow.scrollHeight;
+    }
+
+    function addMediaBubble(url, category, mine) {
+        const row = document.createElement("div");
+        row.classList.add("chat-message-row");
+        if (mine) {
+            row.classList.add("me");
+        }
+
+        const bubble = document.createElement("div");
+        bubble.classList.add("chat-bubble");
+
+        if (category === "i") {
+            const img = document.createElement("img");
+            img.src = url;
+            img.alt = "Image envoyée";
+            img.style.maxWidth = "220px";
+            img.style.borderRadius = "8px";
+            bubble.appendChild(img);
+        } else if (category === "v") {
+            const video = document.createElement("video");
+            video.src = url;
+            video.controls = true;
+            video.style.maxWidth = "260px";
+            bubble.appendChild(video);
+        } else {
+            const link = document.createElement("a");
+            link.href = url;
+            link.target = "_blank";
+            link.textContent = "Télécharger le fichier";
+            bubble.appendChild(link);
+        }
+
+        row.appendChild(bubble);
+        messagesWindow.appendChild(row);
+        messagesWindow.scrollTop = messagesWindow.scrollHeight;
+    }
+
+    // Méthodes appelées par le hub (LearningHub -> client)
+    connection.on("ReceiveMessage", function (message) {
+        addMessage(message, false);
+    });
+
+    connection.on("Notify", function (info) {
+        addSystemMessage(info);
+    });
+
+    // Connexion SignalR
+    connection.start()
+        .then(function () {
+            addSystemMessage("Connexion au serveur de chat établie.");
+
+            // Rejoindre le salon par défaut (général)
+            connection.invoke("AddUserToGroup", currentGroup)
+                .catch(err => console.error(err.toString()));
+        })
+        .catch(function (err) {
+            console.error(err.toString());
+        });
+
+    // Gestion du changement de salon (click sur un "pill")
+    document.querySelectorAll(".chat-user-pill").forEach(pill => {
+        pill.addEventListener("click", function () {
+            const group = pill.getAttribute("data-group");
+            if (!group || group === currentGroup) {
+                return;
+            }
+
+            // Visuel : active sur le salon choisi
+            document.querySelectorAll(".chat-user-pill").forEach(p => p.classList.remove("active"));
+            pill.classList.add("active");
+
+            // Mise à jour du nom de salon dans l’en-tête
+            const label = pill.querySelector("span").innerText;
+            activeRoomName.textContent = label;
+
+            // On change de groupe courant
+            currentGroup = group;
+
+            // On rejoint le groupe côté serveur
+            connection.invoke("AddUserToGroup", currentGroup)
+                .catch(err => console.error(err.toString()));
+
+            // Pour l’instant, on vide l’historique local (plus tard : recharger depuis la BD par salon)
+            messagesWindow.innerHTML = "";
+            addSystemMessage("Vous avez rejoint le salon : " + label);
+        });
+    });
+
+    function sendCurrentMessage() {
+        const text = messageInput.value.trim();
+        if (!text) {
+            return;
+        }
+
+        if (!currentGroup) {
+            addSystemMessage("Aucun salon sélectionné.");
+            return;
+        }
+
+        // Message à envoyer au hub : on inclut le nom de l’utilisateur
+        const payload = userName + " : " + text;
+
+        // Appel du hub côté serveur (SendToGroup)
+        connection.invoke("SendToGroup", currentGroup, payload)
+            .catch(function (err) {
+                console.error(err.toString());
+            });
+
+        // Affichage immédiat côté client
+        addMessage("Moi : " + text, true);
+        messageInput.value = "";
+        messageInput.focus();
+    }
+
+    sendButton.addEventListener("click", function () {
+        sendCurrentMessage();
+    });
+
+    messageInput.addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            sendCurrentMessage();
+        }
+    });
+
+    // Upload de fichiers (images, vidéos, docs)
+    mediaInput.addEventListener("change", function () {
+        const file = mediaInput.files[0];
+        if (!file) return;
+
+        const formData = new FormData();
+        formData.append("file", file);
+        formData.append("roomName", currentGroup);
+
+        fetch("/Media/Upload", {
+            method: "POST",
+            body: formData
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Erreur lors de l'upload du média");
+            }
+            return response.json();
+        })
+        .then(data => {
+            const url = data.url;
+            const category = data.category;
+
+            // Affichage côté expéditeur (bulle média)
+            addMediaBubble(url, category, true);
+
+            // Message texte pour les autres utilisateurs (au minimum un lien)
+            const textForOthers = (category === "i"
+                ? userName + " a envoyé une image : " + url
+                : userName + " a envoyé un fichier : " + url);
+
+            connection.invoke("SendToGroup", currentGroup, textForOthers)
+                .catch(err => console.error(err.toString()));
+
+            mediaInput.value = "";
+        })
+        .catch(err => {
+            console.error(err);
+            addSystemMessage("Erreur lors de l'upload du fichier.");
+        });
+    });
+</script>

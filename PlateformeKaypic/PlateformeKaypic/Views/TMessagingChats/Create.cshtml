@@ -1,0 +1,51 @@
+﻿@model PlateformeKaypic.Models.TMessagingChat
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>TMessagingChat</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="TsId" class="control-label"></label>
+                <select asp-for="TsId" class ="form-control" asp-items="ViewBag.TsId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="McStatus" class="control-label"></label>
+                <input asp-for="McStatus" class="form-control" />
+                <span asp-validation-for="McStatus" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="McTitle" class="control-label"></label>
+                <input asp-for="McTitle" class="form-control" />
+                <span asp-validation-for="McTitle" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CreatedByMpId" class="control-label"></label>
+                <select asp-for="CreatedByMpId" class ="form-control" asp-items="ViewBag.CreatedByMpId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="CreatedAt" class="control-label"></label>
+                <input asp-for="CreatedAt" class="form-control" />
+                <span asp-validation-for="CreatedAt" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

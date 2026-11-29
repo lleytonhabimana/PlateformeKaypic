@@ -1,0 +1,59 @@
+﻿@model PlateformeKaypic.Models.TMessagingMedia
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>TMessagingMedia</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="McmId" />
+            <div class="form-group">
+                <label asp-for="McId" class="control-label"></label>
+                <select asp-for="McId" class="form-control" asp-items="ViewBag.McId"></select>
+                <span asp-validation-for="McId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TsId" class="control-label"></label>
+                <select asp-for="TsId" class="form-control" asp-items="ViewBag.TsId"></select>
+                <span asp-validation-for="TsId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="McmMediaCategory" class="control-label"></label>
+                <input asp-for="McmMediaCategory" class="form-control" />
+                <span asp-validation-for="McmMediaCategory" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="McmUrl" class="control-label"></label>
+                <input asp-for="McmUrl" class="form-control" />
+                <span asp-validation-for="McmUrl" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CreatedByMpId" class="control-label"></label>
+                <select asp-for="CreatedByMpId" class="form-control" asp-items="ViewBag.CreatedByMpId"></select>
+                <span asp-validation-for="CreatedByMpId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CreatedAt" class="control-label"></label>
+                <input asp-for="CreatedAt" class="form-control" />
+                <span asp-validation-for="CreatedAt" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

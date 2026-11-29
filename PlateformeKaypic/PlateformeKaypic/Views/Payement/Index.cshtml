@@ -1,0 +1,54 @@
+﻿@model IEnumerable<MembershipEntity>
+
+<h3 class="text-center mb-4">Choisissez votre Membership</h3>
+
+<div class="row justify-content-center">
+@foreach (var item in Model)
+{
+    <div class="col-md-4 col-lg-3 mb-4">
+        <div class="card membership-card h-100 text-center shadow-sm">
+            
+            <img src="@item.ImagePath" class="card-img-top p-3"
+                 style="height:160px; object-fit:contain;" />
+
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">@item.Membership</h5>
+
+                <h4 class="text-primary fw-bold mb-3">
+                    @item.Rate $ / ans
+                </h4>
+
+                <form asp-controller="Payement"
+                      asp-action="Checkout"
+                      method="post"
+                      class="mt-auto">
+                    <input type="hidden" name="Membership" value="@item.Membership" />
+                    <input type="hidden" name="Rate" value="@item.Rate" />
+                    <input type="hidden" name="ImagePath" value="@item.ImagePath" />
+
+                    <button class="btn btn-primary w-100">
+                        Payer ce Membership
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+</div>
+
+                      <style>
+    .membership-card {
+        border-radius: 12px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .membership-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .membership-card .card-title {
+            font-weight: 600;
+        }
+
+                      </style>

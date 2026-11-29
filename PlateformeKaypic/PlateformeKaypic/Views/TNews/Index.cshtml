@@ -1,0 +1,89 @@
+﻿@model IEnumerable<PlateformeKaypic.Models.TNews>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.NewsStatus)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NewsTitle)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NewsBody)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NewsDatePosted)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NewsDateStart)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NewsDateEnd)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NewsMediaCategory)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NewsMediaUrl)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TeamSeason)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Author)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.NewsStatus)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NewsTitle)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NewsBody)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NewsDatePosted)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NewsDateStart)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NewsDateEnd)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NewsMediaCategory)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NewsMediaUrl)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TeamSeason.TsChatKey)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Author.MpCategory)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.NewsId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.NewsId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.NewsId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

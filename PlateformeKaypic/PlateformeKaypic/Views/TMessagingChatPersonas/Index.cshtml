@@ -1,0 +1,59 @@
+﻿@model IEnumerable<PlateformeKaypic.Models.TMessagingChatPersona>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.McpStatus)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AddedAt)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Chat)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TeamSeason)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Persona)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.McpStatus)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AddedAt)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Chat.McStatus)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TeamSeason.TsChatKey)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Persona.MpCategory)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.McpId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.McpId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.McpId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
